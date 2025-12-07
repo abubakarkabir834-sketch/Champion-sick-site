@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Champion Healing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(rgba(80,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1584367369853-8b966cf22330?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  color:white;
+}
+
+.box {
+  width:90%;
+  max-width:400px;
+  background: rgba(0,0,0,0.8);
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  border:2px solid red;
+  box-shadow:0 0 25px red;
+}
+
+input, textarea {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin:8px 0;
+}
+
+button {
+  background:red;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+button:hover { background:darkred; }
+
+#main, #admin { display:none; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <h2>🔐 Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Enter</button>
+  <p id="errorMsg" style="color:pink;"></p>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="box" id="main">
+  <h1>Champion is Sick</h1>
+  <p id="displayMessage"></p>
+  <a id="whatsappLink" target="_blank"><button>Send Prayer to WhatsApp</button></a>
+  <br><br>
+  <button onclick="openAdmin()">Admin Panel</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="box" id="admin">
+  <h2>Admin Panel</h2>
+  <textarea id="newMessage" rows="4"></textarea>
+  <button onclick="saveMessage()">Save</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+// ===== SETTINGS =====
+const USERNAME = "admin";
+const PASSWORD = "champion";
+const WHATSAPP = "2349022697776";
+let message = localStorage.getItem("prayer") || "God, please give Champion quick recovery 🙏";
+
+// ===== DOM ELEMENTS =====
+const loginBox = document.getElementById("loginBox");
+const main = document.getElementById("main");
+const admin = document.getElementById("admin");
+const displayMessage = document.getElementById("displayMessage");
+const whatsappLink = document.getElementById("whatsappLink");
+const errorMsg = document.getElementById("errorMsg");
+
+displayMessage.innerText = message;
+whatsappLink.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
+
+// ===== FUNCTIONS =====
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  if(u === USERNAME && p === PASSWORD){
+    loginBox.style.display = "none";
+    main.style.display = "block";
+  } else {
+    errorMsg.innerText = "Wrong username or password!";
+  }
+}
+
+function openAdmin(){
+  main.style.display = "none";
+  admin.style.display = "block";
+  document.getElementById("newMessage").value = message;
+}
+
+function saveMessage(){
+  message = document.getElementById("newMessage").value;
+  localStorage.setItem("prayer", message);
+  displayMessage.innerText = message;
+  whatsappLink.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
+  alert("Message updated!");
+  admin.style.display = "none";
+  main.style.display = "block";
+}
+
+function logout(){
+  admin.style.display = "none";
+  main.style.display = "none";
+  loginBox.style.display = "block";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+  errorMsg.innerText = "";
+}
+</script>
+
+</body>
+</html>
